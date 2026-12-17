@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Sayfa hiçbir dış adrese bağlanamaz: yalnızca kendi dosyaları ve gömülü (data:) resimler. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Ana Ekran</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stage" id="stage">
+    <img class="wallpaper" id="wallpaper" alt="">
+    <div class="scrim" aria-hidden="true"></div>
+
+    <div class="layout">
+      <header class="top">
+        <div class="when">
+          <div class="greeting" id="greeting">Merhaba</div>
+          <div class="clock" id="clock">--:--</div>
+          <div class="date" id="date"></div>
+          <div class="weather" id="weather" hidden></div>
+        </div>
+        <nav class="actions" data-row aria-label="Sistem">
+          <button class="pill-btn round focusable" data-action="picker" aria-label="Arka planı değiştir" data-icon="image"></button>
+          <button class="pill-btn round focusable" data-action="editor" aria-label="Ana ekranı düzenle" data-icon="edit"></button>
+          <button class="pill-btn round focusable" data-action="settings" data-target="main" aria-label="TV ayarları" data-icon="sliders"></button>
+        </nav>
+      </header>
+
+      <main class="content">
+        <section>
+          <h2>Uygulamalar</h2>
+          <div class="row scroll" id="apps" data-row></div>
+        </section>
+        <section>
+          <h2>Kaynaklar</h2>
+          <div class="row sources" id="sources" data-row></div>
+        </section>
+        <p class="hint">◀ ▲ ▼ ▶ gezin · OK aç · 1–9 uygulamayı doğrudan aç</p>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="picker" id="picker" hidden>
+      <div class="panel" role="dialog" aria-label="Arka plan seç">
+        <div class="panel-head">
+          <div>
+            <h2>Arka plan</h2>
+            <p>Kumandayla seç, OK ile uygula.</p>
+          </div>
+          <button class="close-btn" id="closePicker">Kapat</button>
+        </div>
+        <div class="grid" id="bgGrid"></div>
+      </div>
+    </div>
+
+    <div class="picker" id="editor" hidden>
+      <div class="panel editor-panel" id="editorPanel" role="dialog" aria-labelledby="editorTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="editorTitle"></h2>
+            <p id="editorHint"></p>
+          </div>
+          <button class="close-btn" id="closeEditor">Kapat</button>
+        </div>
+        <div class="editor-body" id="editorBody"></div>
+      </div>
+    </div>
+
+    <input type="file" id="filePick" accept="image/*" hidden>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

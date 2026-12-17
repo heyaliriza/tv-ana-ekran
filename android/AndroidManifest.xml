@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Güvenlik notları:
+  - Tek izin INTERNET: yalnızca hava durumu için (api.open-meteo.com, adres kodda sabit,
+    kullanıcı şehir seçmezse hiç bağlantı yapılmaz). Arayüz sayfası yine ağa çıkamaz.
+  - Yedekleme kapalı. Dışa açık olanlar: ana etkinlik (launcher için) ve ekran koruyucu
+    (yalnızca sistem bağlanabilir: BIND_DREAM_SERVICE).
+  - <queries> yalnızca açılabilir uygulamaları (launcher kategorisi) görünür kılar.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.kisisel.anaekran">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <queries>
+        <package android:name="com.google.android.youtube.tv" />
+        <package android:name="com.turkcell.ott" />
+        <package android:name="com.amazon.amazonvideo.livingroom" />
+        <package android:name="com.ssportplus.dice" />
+        <package android:name="com.apple.atve.androidtv.appletv" />
+        <package android:name="com.google.android.youtube.tvmusic" />
+        <package android:name="com.netflix.ninja" />
+        <package android:name="com.tcl.tv" />
+        <package android:name="com.tcl.ui_mediaCenter" />
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:label="Ana Ekran"
+        android:icon="@drawable/icon"
+        android:banner="@drawable/banner"
+        android:allowBackup="false"
+        android:hardwareAccelerated="true"
+        android:usesCleartextTraffic="false"
+        android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize|uiMode|density">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+            <!-- Ana ekran (launcher) olabilmesi için: Home tuşu ve TV açılışı bu ekranı açar -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SlaytActivity"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+
+        <service
+            android:name=".EkranKoruyucu"
+            android:exported="true"
+            android:label="Ana Ekran arka planları"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

@@ -1,0 +1,11 @@
+# İmza anahtarı ve şifresi: ASLA depoya girmez (kaybolursa güncellemeler kurulamaz, sızarsa başkası imzalayabilir)
+*.keystore
+*.jks
+keystore.pass
+
+# Derleme çıktıları
+android/build/
+
+# Yerel araç ayarları
+.claude/
+.DS_Store

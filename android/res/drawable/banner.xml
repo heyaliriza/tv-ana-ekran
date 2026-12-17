@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TV uygulama satırında görünen 16:9 kart -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <path android:fillColor="#141B3A" android:pathData="M0,0h320v180h-320z" />
+    <path android:fillColor="#5B2A5E" android:pathData="M0,118 L58,84 L104,108 L166,62 L236,104 L320,72 L320,180 L0,180Z" />
+    <path android:fillColor="#2A1636" android:pathData="M0,146 L70,120 L130,140 L200,112 L270,136 L320,124 L320,180 L0,180Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M124,44 h72 a12,12 0 0 1 12,12 v40 a12,12 0 0 1 -12,12 h-72 a12,12 0 0 1 -12,-12 v-40 a12,12 0 0 1 12,-12z M142,128 h36" />
+</vector>
